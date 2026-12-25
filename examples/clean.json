@@ -1,0 +1,22 @@
+{
+  "expected_slices": [
+    "a",
+    "b"
+  ],
+  "slices": [
+    {
+      "id": "a",
+      "correct": 9,
+      "total": 10
+    },
+    {
+      "id": "b",
+      "correct": 1,
+      "total": 2
+    }
+  ],
+  "reported": {
+    "micro": 0.8333333333333334,
+    "macro": 0.7
+  }
+}

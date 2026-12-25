@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "slices": 2,
+    "samples": 12,
+    "micro": 0.8333333333333334,
+    "macro": 0.7,
+    "weighted": 0.8333333333333334
+  },
+  "details": {
+    "missing": [],
+    "extra": [],
+    "mismatches": []
+  }
+}
