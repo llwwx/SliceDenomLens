@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "slices": 2,
+    "samples": 4,
+    "micro": 0.75,
+    "macro": 0.75,
+    "weighted": 0.75,
+    "unique_samples": 3,
+    "repeated_memberships": 1
+  },
+  "details": {
+    "missing": [],
+    "extra": [],
+    "mismatches": [],
+    "overlap": [
+      {
+        "sample": "b",
+        "slices": [
+          "day",
+          "rain"
+        ]
+      }
+    ]
+  }
+}

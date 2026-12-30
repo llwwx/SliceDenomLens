@@ -1,0 +1,29 @@
+{
+  "expected_slices": [
+    "day",
+    "rain"
+  ],
+  "slices": [
+    {
+      "id": "day",
+      "correct": 2,
+      "total": 2,
+      "sample_ids": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "rain",
+      "correct": 1,
+      "total": 2,
+      "sample_ids": [
+        "b",
+        "c"
+      ]
+    }
+  ],
+  "reported": {
+    "micro": 0.75
+  }
+}

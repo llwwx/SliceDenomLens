@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Reconcile micro, macro and weighted results against declared slice counts."""
 
 from __future__ import annotations
 
@@ -43,12 +43,41 @@ def _object(pairs):
     return result
 
 
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError(f"number out of range: {value}")
+    return parsed
+
+
 def _constant(value):
     raise ValueError(f"invalid JSON constant: {value}")
 
 
 PROJECT = "SliceDenomLens"
 TAGLINE = "Reconcile micro, macro and weighted results against declared slice counts."
+
+
+def _membership(slices):
+    """Distinguish sample identities from memberships without guessing correctness."""
+    owners = {}
+    for row in slices:
+        ids = row.get("sample_ids")
+        if (
+            not isinstance(ids, list)
+            or len(ids) != row["total"]
+            or any(not isinstance(k, str) or not k.strip() for k in ids)
+            or len(set(ids)) != len(ids)
+        ):
+            raise ValueError(f"{row['id']}: sample_ids must identify every member exactly once")
+        for key in ids:
+            owners.setdefault(key, []).append(row["id"])
+    collisions = [
+        {"sample": key, "slices": sorted(names)}
+        for key, names in sorted(owners.items())
+        if len(names) > 1
+    ]
+    return len(owners), collisions
 
 
 def analyze(data, base_dir):
@@ -100,11 +129,17 @@ def analyze(data, base_dir):
             mismatches.append({"metric": k, "claimed": p, "computed": metrics[k]})
     missing = sorted(set(expected) - ids)
     extra = sorted(ids - set(expected))
-    return report(
+    result = report(
         not mismatches and not missing and not extra,
         {"slices": len(rr), "samples": total, **metrics},
         {"missing": missing, "extra": extra, "mismatches": mismatches},
     )
+    if any("sample_ids" in row for row in rr):
+        unique, overlap = _membership(rr)
+        result["summary"].update(unique_samples=unique, repeated_memberships=total - unique)
+        result["details"]["overlap"] = overlap
+        result["ok"] = result["ok"] and not overlap
+    return result
 
 
 def main(argv=None):
@@ -118,12 +153,13 @@ def main(argv=None):
             ns.input.read_text(encoding="utf-8"),
             object_pairs_hook=_object,
             parse_constant=_constant,
+            parse_float=_finite_float,
         )
         if not isinstance(data, dict):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, ArithmeticError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

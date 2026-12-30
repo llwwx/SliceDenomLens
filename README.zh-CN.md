@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="SliceDenomLens · 分组准确率 micro/macro/weighted 分母复算和缺组检查" width="100%">
 
-**分组准确率 micro/macro/weighted 分母复算和缺组检查**
+**检查微平均看似正确时，是否有样本被重复计入。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,36 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+白天和雨天切片各有两条记录，却共同包含样本 `b`。四次计入只对应三个不同样本。报告的微平均 0.75 与计数相符，仍需复核。
+
+```bash
+python slicedenomlens.py examples/overlap.json --json
+```
+
+[输入](examples/overlap.json) → [完整报告](examples/overlap.report.json)，`REVIEW`，退出码 `1`。
+
+报告中的 `summary`
+
+```json
+{
+  "slices": 2,
+  "samples": 4,
+  "micro": 0.75,
+  "macro": 0.75,
+  "weighted": 0.75,
+  "unique_samples": 3,
+  "repeated_memberships": 1
+}
+```
+
+## 怎样核对分母
+
+在各切片中加入 `sample_ids` 以核对互斥性。每个数组需有恰好 `total` 个不同的非空白字符串，ID 按原值比较。任意一组声明 ID 后，其余组也必须声明。组内重复视为输入错误。跨组重叠则触发复核，`details.overlap` 列出相应样本与切片名称。
+
+`samples` 统计计入次数。`repeated_memberships` 等于该数量减去 `unique_samples`。三个平均值仍按原始记录计算。仅靠汇总计数无法推断重复样本是否正确，因此不生成去重后的准确率。若只核对计数，在所有组中省略 ID 即可。
 
 ## 为什么用 SliceDenomLens
 

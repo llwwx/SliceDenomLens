@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="SliceDenomLens · Reconcile micro, macro and weighted results against declared slice counts." width="100%">
 
-**Reconcile micro, macro and weighted results against declared slice counts.**
+**Check whether an apparently correct micro average double-counts samples.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,36 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+The day and rain slices each contain two observations. They share sample `b`, so four memberships represent three distinct samples. A reported micro score of 0.75 matches the counts but still needs review.
+
+```bash
+python slicedenomlens.py examples/overlap.json --json
+```
+
+[Input](examples/overlap.json) → [Full report](examples/overlap.report.json) · `REVIEW` · exit `1`.
+
+Reported `summary`
+
+```json
+{
+  "slices": 2,
+  "samples": 4,
+  "micro": 0.75,
+  "macro": 0.75,
+  "weighted": 0.75,
+  "unique_samples": 3,
+  "repeated_memberships": 1
+}
+```
+
+## How to audit the denominator
+
+Provide `sample_ids` on every slice to audit disjointness. Each array must have exactly `total` unique, nonblank strings. IDs are compared literally. If one slice supplies IDs, every slice must supply them. Within-slice duplicates invalidate input. Cross-slice overlaps trigger review and appear in `details.overlap` with the affected slice names.
+
+`samples` counts memberships. `repeated_memberships` equals that count minus `unique_samples`. The three averages still describe the original rows. Counts alone cannot determine whether the repeated sample was correct, so no deduplicated score is inferred. Omit IDs everywhere for a count-only check.
 
 ## Why SliceDenomLens?
 
