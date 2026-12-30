@@ -1,26 +1,29 @@
-<div align="center">
-
-<img src="assets/banner.svg" alt="SliceDenomLens · Reconcile micro, macro and weighted results against declared slice counts." width="100%">
-
-**Check whether an apparently correct micro average double-counts samples.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
-
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/SliceDenomLens/actions/workflows/ci.yml)
+
+<img src="assets/banner.svg" alt="SliceDenomLens · Four memberships. Three samples." width="100%">
+
+**Audit slice metrics against their denominators and identify shared sample IDs before treating a micro average as a unique-sample score.**
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
-</div>
-
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+## One-minute demo
 
 The day and rain slices each contain two observations. They share sample `b`, so four memberships represent three distinct samples. A reported micro score of 0.75 matches the counts but still needs review.
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python slicedenomlens.py examples/overlap.json --json
 ```
 
 [Input](examples/overlap.json) → [Full report](examples/overlap.report.json) · `REVIEW` · exit `1`.
+
+<img src="assets/concept.svg" alt="The day and rain slices both include b. The micro score is 0.75 over four memberships, even though only three sample IDs appear." width="100%">
+
+> Report what the denominator counts. A score over distinct IDs requires per-sample outcomes or an explicit overlap policy.
+
+<details>
+<summary>Inspect the JSON example</summary>
 
 Reported `summary`
 
@@ -36,6 +39,8 @@ Reported `summary`
 }
 ```
 
+</details>
+
 ## How to audit the denominator
 
 Provide `sample_ids` on every slice to audit disjointness. Each array must have exactly `total` unique, nonblank strings. IDs are compared literally. If one slice supplies IDs, every slice must supply them. Within-slice duplicates invalidate input. Cross-slice overlaps trigger review and appear in `details.overlap` with the affected slice names.
@@ -48,7 +53,9 @@ Provide `sample_ids` on every slice to audit disjointness. Each array must have 
 - A slice disappears.
 - Sample counts overwhelm a small group.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · reported.micro" width="100%">
+## How it works
+
+An overall score can hide omitted evaluation slices or accidentally average denominators twice. Recompute three metrics from explicit per-slice successes and totals and compare reported values.
 
 ## Quick start
 
@@ -66,11 +73,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 slicedenomlens examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="SliceDenomLens terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-An overall score can hide omitted evaluation slices or accidentally average denominators twice. Recompute three metrics from explicit per-slice successes and totals and compare reported values.
+<img src="assets/demo.svg" alt="SliceDenomLens terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -155,6 +158,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 Slices must be disjoint for micro accuracy to represent pooled samples. A supplied weighting policy is not automatically fair.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 

@@ -1,40 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="en">
-<title>SliceDenomLens · A macro score is labeled micro.</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">A macro score is labeled micro.</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">Compare the same report fields across the two example files.</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">PASS</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">reported.micro</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15.9" font-weight="650" fill="#eff6ff" text-anchor="end">0.8333333333333334</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="191" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">slices</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
-<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="240" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">samples</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">12</text>
-<rect x="52" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="289" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">REVIEW</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">reported.micro</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0.7</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="191" width="332.64" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">slices</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
-<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="240" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">samples</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">12</text>
-<rect x="513" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="289" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="438" viewBox="0 0 1200 438" role="img" aria-labelledby="title desc">
+<title id="title">Four memberships. Three samples.</title>
+<desc id="desc">The day and rain slices both include b. The micro score is 0.75 over four memberships, even though only three sample IDs appear.</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="438.00" rx="0" fill="#fff4e8" stroke="none" stroke-width="1" />
+<text x="44.0" y="56.0" fill="#39213a" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="33.00" font-weight="680" text-anchor="start" letter-spacing="-0.7" xml:space="preserve" >Count the shared ID before averaging</text>
+<text x="1156.0" y="54.0" fill="#695464" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="end" letter-spacing="1.7" xml:space="preserve" >overlap.json</text>
+<path d="M44.00 83.00 L1156.00 83.00" fill="none" stroke="#d5c8c3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<ellipse cx="237.00" cy="230.00" rx="157.00" ry="111.00" fill="#2c655c" stroke="#2c655c" stroke-width="3" fill-opacity=".09"/>
+<text x="191.0" y="181.0" fill="#2c655c" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >day</text>
+<ellipse cx="434.00" cy="230.00" rx="157.00" ry="111.00" fill="#9c324c" stroke="#9c324c" stroke-width="3" fill-opacity=".09"/>
+<text x="480.0" y="181.0" fill="#9c324c" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >rain</text>
+<circle cx="185.00" cy="251.00" r="23.00" fill="#2c655c" stroke="none" stroke-width="1" />
+<text x="185.0" y="259.0" fill="#fff4e8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="24.00" font-weight="700" text-anchor="middle" letter-spacing="0" xml:space="preserve" >a</text>
+<circle cx="335.00" cy="251.00" r="23.00" fill="#39213a" stroke="none" stroke-width="1" />
+<text x="335.0" y="259.0" fill="#fff4e8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="24.00" font-weight="700" text-anchor="middle" letter-spacing="0" xml:space="preserve" >b</text>
+<circle cx="485.00" cy="251.00" r="23.00" fill="#9c324c" stroke="none" stroke-width="1" />
+<text x="485.0" y="259.0" fill="#fff4e8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="24.00" font-weight="700" text-anchor="middle" letter-spacing="0" xml:space="preserve" >c</text>
+<path d="M643.00 113.00 L643.00 343.00" fill="none" stroke="#d5c8c3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="694.0" y="156.0" fill="#695464" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="540" text-anchor="start" letter-spacing="0" xml:space="preserve" >Correct / memberships</text>
+<text x="691.0" y="223.0" fill="#39213a" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="40.00" font-weight="680" text-anchor="start" letter-spacing="0" xml:space="preserve" >3 / 4 = 0.75</text>
+<text x="694.0" y="280.0" fill="#695464" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="540" text-anchor="start" letter-spacing="0" xml:space="preserve" >Distinct IDs</text>
+<text x="693.0" y="325.0" fill="#2c655c" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="28.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >3     {a, b, c}</text>
+<rect x="0.00" y="370.00" width="1200.00" height="68.00" rx="0" fill="#39213a" stroke="none" stroke-width="1" />
+<text x="44.0" y="413.0" fill="#fff4e8" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >b contributes to both slice totals</text>
+<text x="1154.0" y="413.0" fill="#fff4e8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="560" text-anchor="end" letter-spacing="0" xml:space="preserve" >repeated_memberships  1</text>
 </svg>

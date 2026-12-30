@@ -1,26 +1,29 @@
-<div align="center">
-
-<img src="assets/banner.zh-CN.svg" alt="SliceDenomLens · 分组准确率 micro/macro/weighted 分母复算和缺组检查" width="100%">
-
-**检查微平均看似正确时，是否有样本被重复计入。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
-
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/SliceDenomLens/actions/workflows/ci.yml)
+
+<img src="assets/banner.zh-CN.svg" alt="SliceDenomLens · 四个切片成员，三个独立样本" width="100%">
+
+**核对分组指标的分母与共享样本 ID，判断微平均是否把同一样本计算了多次。**
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
-</div>
-
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+## 一分钟试跑
 
 白天和雨天切片各有两条记录，却共同包含样本 `b`。四次计入只对应三个不同样本。报告的微平均 0.75 与计数相符，仍需复核。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python slicedenomlens.py examples/overlap.json --json
 ```
 
 [输入](examples/overlap.json) → [完整报告](examples/overlap.report.json)，`REVIEW`，退出码 `1`。
+
+<img src="assets/concept.zh-CN.svg" alt="day 和 rain 都包含 b。微平均以四次归属计算得 0.75，但实际只有三个不同的样本 ID。" width="100%">
+
+> 报告中写清分母的含义。若要统计去重后的得分，需要每个样本的结果或明确的交叠处理规则。
+
+<details>
+<summary>查看 JSON 示例</summary>
 
 报告中的 `summary`
 
@@ -36,6 +39,8 @@ python slicedenomlens.py examples/overlap.json --json
 }
 ```
 
+</details>
+
 ## 怎样核对分母
 
 在各切片中加入 `sample_ids` 以核对互斥性。每个数组需有恰好 `total` 个不同的非空白字符串，ID 按原值比较。任意一组声明 ID 后，其余组也必须声明。组内重复视为输入错误。跨组重叠则触发复核，`details.overlap` 列出相应样本与切片名称。
@@ -48,7 +53,9 @@ python slicedenomlens.py examples/overlap.json --json
 - 分组缺失。
 - 大组的样本量掩盖小组表现。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · reported.micro" width="100%">
+## 工作原理
+
+核对所有预期切片是否齐全。分别按正确数和总数汇总、按切片等权平均、按指定权重平均，得到微平均、宏平均和加权准确率，再与已报告结果比较。
 
 ## 快速开始
 
@@ -66,11 +73,7 @@ slicedenomlens examples/clean.json --json
 slicedenomlens examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="SliceDenomLens 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-核对所有预期切片是否齐全。分别按正确数和总数汇总、按切片等权平均、按指定权重平均，得到微平均、宏平均和加权准确率，再与已报告结果比较。
+<img src="assets/demo.zh-CN.svg" alt="SliceDenomLens 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -155,6 +158,8 @@ slicedenomlens [-h] [--version] [--json] input
 仅当切片互斥时，微平均才等于合并样本的准确率。是否应采用给定权重，还需结合评估目的判断。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 
