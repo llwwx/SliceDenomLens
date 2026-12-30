@@ -114,7 +114,7 @@ slicedenomlens examples/clean.json --json > report.json
 
 ## Input and output
 
-slices: unique id, integer correct, total>0. expected_slices: all intended IDs. reported: optional micro, macro, weighted accuracy using [0,1]. tolerance default 1e-6. weighted uses explicit positive weights.
+slices: unique id, integer correct, total>0. expected_slices: all intended IDs. reported: optional micro, macro, weighted accuracy using [0,1]. tolerance default 1e-6. Optional `weight` values must be positive. Each omitted weight defaults to the corresponding slice total.
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 

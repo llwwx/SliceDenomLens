@@ -70,7 +70,7 @@ slicedenomlens examples/flagged.json
 
 ## 工作原理
 
-slices 含唯一 id、正确数 correct 和正样本总数 total。按 expected_slices 检查完整性，重算微平均、宏平均与加权准确率并核对 reported。
+核对所有预期切片是否齐全。分别按正确数和总数汇总、按切片等权平均、按指定权重平均，得到微平均、宏平均和加权准确率，再与已报告结果比较。
 
 ## 集成示例
 
@@ -114,7 +114,7 @@ slicedenomlens examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`slices` 的每项包含唯一 `id`、整数正确数 `correct` 和正整数样本总数 `total`。权重 `weight` 必须为正，省略时使用该切片的 `total`。`expected_slices` 列出全部预期 ID。`reported` 可提供 [0, 1] 内的 `micro`、`macro`、`weighted`，默认容差 `tolerance` 为 `1e-6`。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -152,7 +152,7 @@ slicedenomlens [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-仅当分组互斥时，微平均才等于合并样本的准确率。
+仅当切片互斥时，微平均才等于合并样本的准确率。是否应采用给定权重，还需结合评估目的判断。
 
 ## 开发验证
 
